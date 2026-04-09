@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Video Player - Pro Design</title>
+    
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+    
+    <style>
+        body {
+            /* PENGATURAN BACKGROUND GAMBAR */
+            /* Ganti 'background.jpg' dengan nama file gambar kamu */
+            background-image: url('anime_seksi.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            
+            /* Overlay agar teks tetap terbaca jika gambar terlalu terang */
+            background-color: rgba(0, 0, 0, 0.6);
+            background-blend-mode: darken;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .video-container {
+            width: 95%;
+            max-width: 750px;
+            border-radius: 20px;
+            overflow: hidden;
+            
+            /* Efek Kaca (Glassmorphism) */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(255, 0, 234, 0.5)
+        }
+
+        h2 {
+            color: #ffb6c1;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            font-weight: 800;
+        }
+
+        /* Warna tema tombol video */
+        :root {
+            --plyr-color-main: #ff00ea;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Asupan Viral🤤</h2>
+
+    <div class="video-container">
+        <video id="player" playsinline controls>
+            <source src="asupan_jepang.mp4" type="video/mp4" />
+        </video>
+    </div>
+
+    <script src="https://cdn.plyr.io/3.7.8/plyr.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const player = new Plyr('#player', {
+                tooltips: { controls: true, seek: true }
+            });
+        });
+    </script>
+</body>
+</html>
